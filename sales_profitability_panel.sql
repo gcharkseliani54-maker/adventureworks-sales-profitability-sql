@@ -11,9 +11,9 @@ FROM Sales.SalesOrderDetail sod
 LEFT JOIN Sales.SalesOrderHeader soh
 ON sod.SalesOrderID = soh.SalesOrderID
 ),
-/*ეს არის კოდის პირველი ნაწილი, CTE რომელიც აერთიანებს ყველა იმ სვეტს, რომელიც გაყიდვების დეტალებისთვის გვჭირდებოდა, გამოყენებულია ორი ცხრილი, Sales.SalesOrderDetail
-რომელშიც თავმოყრილი იყო ინფორმაცია გაყიდვების შესახებ და Sales.SalesOrderHeader რომელშიც მოცემული იყო ინფორმაცია თარიღების შესახებ, ანუ როდის შესრულდა ესათუის გაყიდვა, 
-ამ ორი ცხრილის გადაბმით ჩვენ მივიღეთ ყველა ის ნედლი ინფორმაცია, რაც შემდგომ გვჭირდებოდა ამ პროექტისთვის*/
+/* First part of the query: a CTE combining sales detail columns from Sales.SalesOrderDetail
+   with order date information from Sales.SalesOrderHeader to build a clean base dataset
+   for the rest of the analysis. */
 
 CostBase AS (
       SELECT
