@@ -25,10 +25,9 @@ FROM Production.ProductCostHistory pch
 LEFT JOIN Production.Product p
 ON pch.ProductID = p.ProductID
 )
-/*ეს არის კოდის მეორე ნაწილი, CTE რომელის ინფორმაციას გვაძლევს პროდუქტების თვითღირებულების შესახებ, სადაც გვაქვს ორი ცხრილი, ეს არის Production.ProductCostHistory
-საიდანაც მოგვაქვს ინფორმაცია პროდუცტის თვითღირებულებაზე, იმაზე თუ როდის დაიწყო და შეწყვიტა კონკრეტულმა ფასმა მოქმედება, მეორე ცხრილი კი არის Production.Product,
-მართალია ჩვენთვის საჭირო ყველა სვეტი Production.ProudctCostHistory დან მოგვაქვს მაგრამ ამ ცხრილზე გადაბმა საჭიროა იმაში დასარწმუნებლად, რომ ამ CTE ში მხოლოდ ისეთი
-პროდუქტები მოხვდება რომლებიც რეალურად არის ჩვენს პროდუქტების სიაში*/
+/* Second part of the query: CostBase CTE retrieving product standard cost and effective
+   date ranges (StartDate, EndDate) from Production.ProductCostHistory, joined with
+   Production.Product to ensure product IDs align with the core product catalog. */
 
 SELECT 
     YEAR(sb.OrderDate) AS SalesYear,
@@ -47,12 +46,9 @@ ON sb.ProductID = cb.ProductID
     AND (sb.OrderDate <= cb.EndDate OR cb.EndDate IS NULL)
 GROUP BY YEAR(sb.OrderDate), DATEPART(QUARTER, sb.OrderDate), MONTH(sb.OrderDate)
 ORDER BY SalesYear, SalesQuarter, SalesMonth;
-/*ეს კი არის კოდის მთავარი ნაწილი, იმ ორი CTE-ს გადაბმა რომელიც გაყიდვებისა და პროდუქტის თითღირებულების შესახებ გვაძლევდა მართალია საჭირო, მაგრამ მაინც ნედლ და
-ბიზნესისთვის გამოუსადეგარ ინფორმაციას, ამ ნაწილში ჩვენ წლიურად, კვარტლურად და თვიურად ვითვლით შემოსავლების საერთო ჯამს, ფასდაკლებების საშუალოს, პროდუქტების
-საერთო რაოდენობას და საერთო მოგებას SUM(sb.LineTotal - (cb.StandardCost * sb.OrderQty)) AS TotalMargin ამ ფორმულით, შემდეგ ამ ორ CTE-ს ვაბამთ ერთმანეთს 
-ProductID-ით, ვაჯგუფებთ წლით, კვარტლით და თვით და ვიღებთ საბოლოო ცხრილს, რომელიც პროექტის ყველა შეკითხვას პასუხს სცემს, შესაბამისად აკმაყოფილებს
-ბიზნესის მოთხოვნას*/
-
+/* Main query: joins SalesBase and CostBase by ProductID and active cost date range,
+   then aggregates revenue, average discount, quantity, and margin by year, quarter,
+   and month to deliver the final business reporting table. */
 
 
 
