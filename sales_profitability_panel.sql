@@ -1,4 +1,4 @@
---sql პროექტი--
+--SQL ptoject--
 WITH SalesBase AS (
       SELECT
           soh.OrderDate,
